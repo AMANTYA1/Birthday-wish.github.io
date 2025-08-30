@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Yaar!</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec;
+            color: #4a148c;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        .page.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            max-width: 80%;
+            border: 5px dashed #ff4081;
+            animation: bounceIn 1.5s ease-out;
+        }
+
+        h1, h2 {
+            color: #d81b60;
+            text-shadow: 2px 2px #fff;
+        }
+        h1 {
+            font-size: 3.5em;
+            animation: pulse 2s infinite;
+        }
+        h2 {
+            font-size: 2.5em;
+            margin-top: 0;
+        }
+
+        p, ul {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        ul {
+            list-style-type: '😂 ';
+            text-align: left;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background-color: #c51162;
+        }
+        .download-btn {
+            background-color: #4CAF50;
+            margin-top: 10px;
+        }
+        .download-btn:hover {
+            background-color: #45a049;
+        }
+        /* Buttons will be hidden in the downloaded image */
+        .hide-on-download {
+            display: none !important;
+        }
+
+        .sticker {
+            position: absolute;
+            width: 100px;
+            animation: float 5s ease-in-out infinite;
+        }
+        .sticker-1 { top: 10%; left: 10%; animation-delay: 0s; transform: rotate(15deg); }
+        .sticker-2 { top: 20%; right: 15%; animation-delay: 1s; transform: rotate(-20deg); }
+        .sticker-3 { bottom: 15%; left: 25%; animation-delay: 2s; transform: rotate(10deg); }
+        .sticker-4 { bottom: 20%; right: 10%; animation-delay: 3s; transform: rotate(-15deg); }
+
+        /* Animations */
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes bounceIn {
+            0%, 20%, 40%, 60%, 80%, 100% { transition-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000); }
+            0% { opacity: 0; transform: scale3d(.3, .3, .3); }
+            100% { opacity: 1; transform: scale3d(1, 1, 1); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(5deg); }
+            50% { transform: translateY(-20px) rotate(-5deg); }
+            100% { transform: translateY(0px) rotate(5deg); }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <img src="https://em-content.zobj.net/source/microsoft-teams/337/party-popper_1f389.png" class="sticker sticker-1">
+        <img src="https://em-content.zobj.net/source/microsoft-teams/337/clown-face_1f921.png" class="sticker sticker-2">
+        <div id="card1" class="container">
+            <h1>Happy Birthday, <span id="recipientName1">Yaar</span>!</h1>
+            <p>Toh jao, jaldi se next page par! Tumhare liye ek surprise hai.</p>
+            <p>But be warned, it might contain embarrassing information...</p>
+            <button onclick="showPage('page2')">Chalo, Next Page Pe!</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <img src="https://em-content.zobj.net/source/microsoft-teams/337/pile-of-poo_1f4a9.png" class="sticker sticker-3">
+        <img src="https://em-content.zobj.net/source/microsoft-teams/337/laughing-face-with-hand-over-mouth_1f923.png" class="sticker sticker-4">
+        <div id="card2" class="container">
+            <h2>Ab Thoda Roast Ho Jaye! 😈</h2>
+            <p>Kuch aise moments jo hum bhoolna bhi chahein toh nahi bhool sakte:</p>
+            <ul>
+                <li>Wo waqt jab tumne Google Maps ko follow karke do ghante tak ghumaya aur phir bhi galat jagah pahunch gaye.</li>
+                <li>Jab tumne 'diet' shuru ki, aur uske baad pehli party mein hi 3 plate biryani kha li.</li>
+                <li>Yaad hai jab tumne bola tha, 'Mujhe bas ek selfie leni hai,' aur phir 50 photos click karwa diye?</li>
+            </ul>
+            <p>Jokes apart, you're the best! Ab aage badho, final message ke liye!</p>
+            <button onclick="showPage('page3')">The Real Deal Aage Hai!</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <img src="https://em-content.zobj.net/source/microsoft-teams/337/sparkles_2728.png" class="sticker sticker-1">
+        <img src="https://em-content.zobj.net/source/microsoft-teams/337/heart-with-arrow_1f498.png" class="sticker sticker-2">
+        <div id="card3" class="container">
+            <h2>Sab Masti Side Mein, Ab Seriously... ❤️</h2>
+            <p>Happy Birthday, <span id="recipientName2">Yaar</span>! Tumhare jaisa dost milna mushkil hai, aur main bohot lucky hoon.</p>
+            <p>May your day be as amazing as you are, and may the coming year bring you immense success, health, and happiness. Aur haan, ab party kab de rahe ho? 😉</p>
+            <p>Love you, always!</p>
+            <p>— From [Your Name]</p>
+            <button class="download-btn" onclick="downloadPng('card3', 'Happy_Birthday_Wish.png')">Download PNG</button>
+        </div>
+    </div>
+
+    <script>
+        // Get the recipient's name from the URL
+        function getRecipientName() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name');
+            if (name) {
+                // Capitalize the first letter
+                return name.charAt(0).toUpperCase() + name.slice(1);
+            }
+            return 'Yaar'; // Default name if no name is in the URL
+        }
+
+        // Display the name on the pages
+        window.onload = function() {
+            const name = getRecipientName();
+            document.getElementById('recipientName1').innerText = name;
+            document.getElementById('recipientName2').innerText = name;
+        };
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function downloadPng(cardId, filename) {
+            const card = document.getElementById(cardId);
+            
+            // To hide buttons while generating the image
+            const buttons = card.querySelectorAll('button');
+            buttons.forEach(btn => btn.classList.add('hide-on-download'));
+
+            html2canvas(card, {
+                scale: 2, // Higher resolution
+                useCORS: true // To handle images from different sources
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+
+            // Show buttons again after a short delay
+            setTimeout(() => {
+                buttons.forEach(btn => btn.classList.remove('hide-on-download'));
+            }, 500);
+        }
+    </script>
+
+</body>
+  </html>
+  
